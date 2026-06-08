@@ -1,0 +1,110 @@
+ATIVIDADE PRÁTICA III - PROGRAMAÇÃO ORIENTADA A
+OBJETOS II
+Descrição da modelagem orientada a objetos para cada cenário proposto.
+
+CENÁRIO 01 - Estacionamento
+Classes:
+Veiculo, Carro, Moto, Caminhao, Ticket, Estacionamento, Pagamento, PagamentoDinheiro,
+PagamentoCartao.
+Métodos:
+Veiculo: calcularValorPorTipo.
+Ticket: registrarEntrada, registrarSaida, calcularTempoPermanencia.
+Estacionamento: gerarTicket, calcularValorTotal, registrarPagamento.
+Pagamento: pagar.
+PagamentoDinheiro e PagamentoCartao: implementar forma de pagamento.
+Interface:
+Sim. Pode ser criada a interface FormaPagamento, com o método pagar(valor). Também pode existir
+uma interface ou classe abstrata para cálculo do valor do veículo.
+Relacionamentos:
+Um Ticket pertence a um Veiculo. O Estacionamento gera vários Tickets. Um Ticket possui um
+Pagamento. Carro, Moto e Caminhao herdam de Veiculo.
+Exceções:
+Tratar erros ao gerar ticket, registrar saída sem entrada, calcular tempo inválido, pagamento recusado ou
+valor inválido.
+
+
+CENÁRIO 02 - Plataforma de Cursos
+Classes:
+Aluno, Curso, Aula, Matricula, Progresso, Pagamento, PagamentoCartao, PagamentoPix, CursoGratuito,
+CursoPago.
+Métodos:
+Aluno: matricular, acessarCurso.
+Curso: adicionarAula, listarAulas, verificarTipoCurso.
+Aula: marcarComoConcluida.
+Matricula: registrarMatricula, atualizarProgresso.
+Progresso: calcularPercentual.
+Pagamento: pagar.
+Interface:
+Sim. Pode ser criada a interface FormaPagamento, com o método pagar(valor). Também pode existir
+uma interface TipoCurso, com comportamento para verificar se o curso exige pagamento.
+Relacionamentos:
+Um Aluno pode ter várias Matriculas. Um Curso pode ter várias Matriculas. Um Curso possui várias Aulas.
+Uma Matricula relaciona Aluno e Curso. CursoGratuito e CursoPago herdam de Curso.
+Exceções:
+Tratar tentativa de matrícula duplicada, pagamento não aprovado, curso pago sem pagamento, aula
+inexistente e progresso inválido.
+
+
+CENÁRIO 03 - Serviços Técnicos
+Classes:
+Cliente, Tecnico, OrdemServico, Servico, Manutencao, Instalacao, Suporte.
+Métodos:
+Cliente: abrirOrdemServico.
+Tecnico: executarServico.
+OrdemServico: abrir, atribuirTecnico, finalizar, calcularValor.
+Servico: calcularPreco, executar.
+Manutencao, Instalacao e Suporte: implementar cálculo e execução específicos.
+Interface:
+Sim. Pode ser criada a interface ServicoTecnico, com os métodos calcularPreco() e executar().
+Relacionamentos:
+Um Cliente pode abrir várias OrdensServico. Um Tecnico pode executar várias OrdensServico. Uma
+OrdemServico possui um Servico. Manutencao, Instalacao e Suporte implementam ou herdam de
+Servico.
+Exceções:
+Tratar ordem sem cliente, ordem sem técnico, serviço inválido, erro na execução do serviço e tentativa de
+finalizar ordem não executada.
+
+
+CENÁRIO 04 - Plataforma de Streaming
+Classes:
+Usuario, PlanoAssinatura, PlanoBasico, PlanoPremium, Conteudo, Filme, Serie, Assinatura, Pagamento,
+PagamentoCartao, PagamentoPix.
+Métodos:
+Usuario: assinarPlano, assistirConteudo.
+PlanoAssinatura: verificarTelas, verificarQualidade, verificarAcessoConteudo.
+Assinatura: renovar, cancelar, verificarStatus.
+Pagamento: pagarMensalidade.
+Conteudo: exibirInformacoes.
+Interface:
+Sim. Pode ser criada a interface FormaPagamento, com o método pagar(valor). Também pode existir
+interface ControleAcesso, com método verificarAcesso(conteudo).
+Relacionamentos:
+Um Usuario possui uma Assinatura. Uma Assinatura possui um PlanoAssinatura. Um plano define quais
+Conteudos podem ser acessados. PlanoBasico e PlanoPremium herdam de PlanoAssinatura. Filme e
+Serie herdam de Conteudo.
+Exceções:
+Tratar pagamento mensal não aprovado, assinatura vencida, acesso a conteúdo não permitido, limite de
+telas excedido e plano inexistente.
+
+CENÁRIO 05 - E-commerce
+Classes:
+Cliente, Produto, Carrinho, ItemCarrinho, Pedido, ItemPedido, Pagamento, PagamentoCartao,
+PagamentoPix, PagamentoBoleto, Entrega, EntregaNormal, EntregaExpressa.
+Métodos:
+Cliente: adicionarProdutoAoCarrinho, finalizarCompra.
+Carrinho: adicionarProduto, removerProduto, calcularTotal, converterEmPedido.
+Pedido: adicionarItem, calcularTotal, definirPagamento, definirEntrega.
+ItemPedido: calcularSubtotal.
+Pagamento: pagar.
+Entrega: calcularFrete, calcularPrazo.
+Interface:
+Sim. Pode ser criada a interface FormaPagamento, com o método pagar(valor). Também pode ser criada
+a interface TipoEntrega, com os métodos calcularFrete() e calcularPrazo().
+Relacionamentos:
+Um Cliente possui um Carrinho. Um Carrinho possui vários ItemCarrinho. Um Pedido possui vários
+ItemPedido. Cada item relaciona Produto e quantidade. Um Pedido possui um Pagamento e uma
+Entrega. PagamentoCartao, PagamentoPix e PagamentoBoleto implementam FormaPagamento.
+EntregaNormal e EntregaExpressa implementam TipoEntrega.
+Exceções:
+Tratar produto sem estoque, quantidade inválida, carrinho vazio, erro no pagamento, boleto vencido,
+entrega indisponível e erro ao converter carrinho em pedido
